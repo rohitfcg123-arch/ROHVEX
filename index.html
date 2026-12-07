@@ -118,39 +118,32 @@
     @media(max-width:430px){h1{font-size:2.55rem}.services-grid,.process-grid,.value-list{grid-template-columns:1fr}.service-card{min-height:unset}.service-card img{height:165px}.footer-main{grid-template-columns:1fr}.footer-brand{grid-column:auto}.hero-actions .btn{width:100%}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
   
-    /* ROHVEX clean, lightweight hero */
-    body{background:var(--bg)}
-    .hero{background:linear-gradient(135deg,#080d19 0%,#0b1628 58%,#101b31 100%)}
-    .hero:before,.hero:after{display:none}
-    .process-section:before{display:none}
-    .roh-orbit-stage{position:relative;min-height:430px;display:grid;place-items:center;overflow:hidden}
-    .roh-laptop-illustration{position:relative;width:min(100%,470px);padding:0 10px;z-index:1}
-    .roh-screen{position:relative;aspect-ratio:16/10;border:7px solid #263750;border-bottom-width:10px;border-radius:15px 15px 7px 7px;background:linear-gradient(145deg,#14263e,#0c1729);box-shadow:0 22px 55px rgba(0,0,0,.28);padding:20px;overflow:hidden}
-    .roh-screen-top{display:flex;align-items:center;gap:6px;padding-bottom:13px;border-bottom:1px solid rgba(190,215,245,.14)}
-    .roh-screen-top i{width:7px;height:7px;border-radius:50%;background:#7890ae}
-    .roh-screen-top span{margin-left:9px;color:#8fa6c3;font-size:10px;letter-spacing:.08em}
-    .roh-code-layout{display:grid;grid-template-columns:72px 1fr;gap:15px;padding-top:20px}
-    .roh-code-side{display:grid;gap:9px;align-content:start}
-    .roh-code-side i,.roh-code-line{display:block;height:6px;border-radius:8px;background:rgba(125,165,210,.25)}
-    .roh-code-side i:nth-child(2n){width:75%}
-    .roh-code-main{display:grid;gap:11px;align-content:start}
-    .roh-code-line{width:86%;background:linear-gradient(90deg,rgba(101,218,250,.75),rgba(155,120,255,.38))}
-    .roh-code-line:nth-child(3n){width:62%}
-    .roh-code-line:nth-child(4n){width:74%;margin-left:18px;background:rgba(130,160,205,.35)}
-    .roh-code-line.short{width:42%}
-    .roh-laptop-base{height:13px;margin:0 -17px;background:linear-gradient(180deg,#9aabc0,#43566f 48%,#263750);border-radius:2px 2px 12px 12px;box-shadow:0 15px 25px rgba(0,0,0,.24)}
-    .roh-laptop-base:after{content:"";display:block;width:24%;height:4px;margin:auto;background:#263750;border-radius:0 0 7px 7px}
-    .roh-visual-caption{margin-top:22px;text-align:center;color:#91a8c5;font-size:.72rem;letter-spacing:.16em}
-    .roh-visual-caption span{color:var(--cyan);padding:0 8px}
-    .expertise-marquee{background:rgba(12,23,40,.55)}
-    .marquee-track{animation:none;min-width:100%;width:100%;justify-content:space-evenly;flex-wrap:wrap}
-    .reveal{opacity:1;transform:none;transition:none}
-    .service-card:hover,.project-card:hover{transform:translateY(-3px)}
-    .site-header{backdrop-filter:none}
-    @media(max-width:950px){.roh-orbit-stage{min-height:380px}}
-    @media(max-width:720px){.roh-orbit-stage{min-height:290px;margin:8px 0 0}.roh-screen{padding:14px}.roh-code-layout{grid-template-columns:48px 1fr;gap:10px;padding-top:15px}.roh-code-main{gap:8px}.roh-code-side{gap:7px}.roh-visual-caption{font-size:.6rem;margin-top:15px}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-
+    /* ROHVEX 2.0 motion and visual layer */
+    body{background-image:radial-gradient(ellipse at 78% 8%,rgba(48,89,180,.13),transparent 34%),url("assets/bg-grid.webp");background-size:auto,520px auto;background-attachment:scroll}
+    .hero{isolation:isolate;background:linear-gradient(180deg,rgba(7,13,24,.3),rgba(8,15,27,.84)),url("assets/bg-hero.webp") center/cover no-repeat}
+    .hero:after{content:"";position:absolute;inset:auto 0 0;height:150px;background:linear-gradient(transparent,#0a1220);pointer-events:none;z-index:-1}
+    .orb-stage{min-height:490px;display:grid;place-items:center;perspective:900px}
+    .hero-orb{position:relative;z-index:2;width:min(100%,510px);max-height:500px;object-fit:contain;animation:orbFloat 7s ease-in-out infinite;filter:drop-shadow(0 25px 65px rgba(54,137,255,.25))}
+    .orb-halo{position:absolute;width:72%;aspect-ratio:1;border-radius:50%;background:url("assets/glow.webp") center/contain no-repeat;filter:blur(8px);opacity:.85;animation:haloPulse 5s ease-in-out infinite}
+    .orb-ring{position:absolute;width:88%;aspect-ratio:1;border:1px solid rgba(100,205,255,.16);border-radius:50%;transform:rotateX(68deg) rotateZ(-22deg);box-shadow:0 0 40px rgba(62,153,255,.1);animation:ringTurn 24s linear infinite}
+    .float-panel{position:absolute;z-index:3;padding:15px 18px;border:1px solid rgba(151,205,255,.23);border-radius:13px;background:linear-gradient(135deg,rgba(23,42,69,.82),rgba(10,20,36,.76));box-shadow:0 18px 55px rgba(0,0,0,.28);backdrop-filter:blur(7px);display:flex;flex-direction:column;gap:5px;animation:panelFloat 6s ease-in-out infinite}
+    .float-panel strong{font:600 1.02rem "Space Grotesk";color:#f0f7ff}.float-panel small,.float-panel b{font-size:.68rem;color:#9eafc7}.panel-kicker{font-size:.58rem;letter-spacing:.16em;color:#70dcff}.panel-code{top:13%;left:-2%}.panel-status{right:-2%;bottom:15%;min-width:190px}.panel-status i{width:7px;height:7px;border-radius:50%;background:#68e8bd;box-shadow:0 0 12px #68e8bd}.panel-status span{font-size:.8rem;color:#e7f2ff}
+    .expertise-marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(12,23,40,.82);padding:17px 0}
+    .marquee-track{display:flex;align-items:center;justify-content:space-around;gap:35px;width:max-content;min-width:200%;animation:marqueeMove 34s linear infinite}
+    .marquee-track span{font:600 .72rem "Space Grotesk";letter-spacing:.2em;color:#aebdd2;white-space:nowrap}.marquee-track b{color:#6bdcff;font-size:1rem}
+    .service-card,.project-card,.process-card{position:relative}
+    .service-card:before,.project-card:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,rgba(95,205,255,.07),transparent 42%);opacity:0;transition:opacity .35s}
+    .service-card:hover:before,.project-card:hover:before{opacity:1}
+    .service-card img{transition:transform .5s ease,filter .5s ease}.service-card:hover img{transform:translateY(-5px) scale(1.04);filter:drop-shadow(0 12px 20px rgba(65,166,255,.16))}
+    .process-section:before{background:url("assets/bg-wave.webp") center/cover no-repeat;opacity:.24}
+    @keyframes orbFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-15px) rotate(1deg)}}
+    @keyframes haloPulse{0%,100%{transform:scale(.92);opacity:.55}50%{transform:scale(1.08);opacity:.95}}
+    @keyframes ringTurn{to{transform:rotateX(68deg) rotateZ(338deg)}}
+    @keyframes panelFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+    @keyframes marqueeMove{to{transform:translateX(-50%)}}
+    @media(max-width:950px){.orb-stage{min-height:420px}.panel-code{left:0}.panel-status{right:0}}
+    @media(max-width:720px){.orb-stage{min-height:340px;margin-top:5px}.hero-orb{max-height:350px;width:95%}.float-panel{padding:11px 13px}.panel-code{top:8%;left:0}.panel-status{right:0;bottom:8%;min-width:160px}.marquee-track{gap:24px}.marquee-track span{font-size:.64rem}}
+    @media(prefers-reduced-motion:reduce){.hero-orb,.orb-halo,.orb-ring,.float-panel,.marquee-track{animation:none!important}}
 
   </style>
 </head>
@@ -176,20 +169,11 @@
           <div class="hero-note"><span class="live-dot"></span> Thoughtful design. Reliable technology. Built around you.</div>
           <div class="hero-bottom"><span><b>01</b> Strategy</span><span><b>02</b> Design</span><span><b>03</b> Development</span><span><b>04</b> Launch</span></div>
         </div>
-        <div class="hero-visual roh-orbit-stage" aria-label="Illustration of a laptop displaying a digital development workspace">
-          <div class="roh-laptop-illustration" aria-hidden="true">
-            <div class="roh-screen">
-              <div class="roh-screen-top"><i></i><i></i><i></i><span>ROHVEX / DIGITAL STUDIO</span></div>
-              <div class="roh-code-layout">
-                <div class="roh-code-side"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-                <div class="roh-code-main">
-                  <i class="roh-code-line short"></i><i class="roh-code-line"></i><i class="roh-code-line"></i><i class="roh-code-line"></i><i class="roh-code-line short"></i><i class="roh-code-line"></i><i class="roh-code-line"></i><i class="roh-code-line"></i>
-                </div>
-              </div>
-            </div>
-            <div class="roh-laptop-base"></div>
-            <div class="roh-visual-caption">WEBSITE <span>·</span> APPS <span>·</span> SOFTWARE <span>·</span> AI</div>
-          </div>
+        <div class="hero-visual orb-stage" aria-label="ROHVEX digital technology visual">
+          <div class="orb-halo"></div><img class="hero-orb" src="assets/hero-orb.png" alt="Glowing digital orb representing connected technology">
+          <div class="float-panel panel-code"><span class="panel-kicker">DIGITAL SYSTEMS</span><strong>Ideas → Impact</strong><small>Designed to move business forward</small></div>
+          <div class="float-panel panel-status"><i></i><span>Building what’s next</span><b>ROHVEX / 01</b></div>
+          <div class="orb-ring"></div>
         </div>
       </div>
     </section>
