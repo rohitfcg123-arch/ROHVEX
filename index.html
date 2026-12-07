@@ -209,14 +209,33 @@
     const otherServiceWrap=document.getElementById('otherServiceWrap');
     const otherServiceInput=document.getElementById('otherService');
     serviceSelect.addEventListener('change',()=>{const show=serviceSelect.value==='Others';otherServiceWrap.hidden=!show;});
+    const SHEETS_WEB_APP_URL='PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE';
     enquiryForm.addEventListener('submit',async event=>{
       event.preventDefault();
       const status=document.getElementById('formStatus');
       const submit=document.getElementById('submitEnquiry');
       if(!enquiryForm.reportValidity())return;
+      if(SHEETS_WEB_APP_URL.startsWith('PASTE_')){
+        status.textContent='The enquiry form is being connected. Please contact us by phone or email for now.';
+        status.classList.add('error');
+        return;
+      }
+      submit.disabled=true;
+      submit.textContent='Sending…';
       status.classList.remove('error');
-      status.textContent='The enquiry form is not connected yet. Please contact us by phone or email for now.';
-      status.classList.add('error');
+      try{
+        const payload=new URLSearchParams(new FormData(enquiryForm));
+        await fetch(SHEETS_WEB_APP_URL,{method:'POST',mode:'no-cors',body:payload});
+        enquiryForm.reset();
+        otherServiceWrap.hidden=true;
+        status.textContent='Thanks! Your enquiry has been submitted. We’ll contact you soon.';
+      }catch(error){
+        status.textContent='Could not submit right now. Please try again or contact us by phone/email.';
+        status.classList.add('error');
+      }finally{
+        submit.disabled=false;
+        submit.innerHTML='Submit Enquiry <span class="arrow">↗</span>';
+      }
     });
 
     const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.12});
