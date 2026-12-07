@@ -1,1 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d19">
+  <meta name="description" content="ROHVEX creates modern websites, mobile applications, custom software and intelligent business automation.">
+  <title>ROHVEX — Technology & Digital Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#080d19;--bg2:#0b1424;--panel:#101c30;--panel2:#13223a;--text:#f4f7ff;--muted:#9aa9c0;--cyan:#65dafa;--blue:#5798ff;--purple:#9b78ff;--line:rgba(157,190,231,.14);--max:1160px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;line-height:1.6;overflow-x:hidden}a{color:inherit;text-decoration:none}button,a{-webkit-tap-highlight-color:transparent}img{display:block;max-width:100%}.container{width:min(var(--max),calc(100% - 48px));margin:auto}.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--cyan);font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase}.eyebrow:before{content:"";width:24px;height:1px;background:linear-gradient(90deg,var(--cyan),var(--purple))}h1,h2,h3,p{margin-top:0}h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.12;letter-spacing:-.04em}h1{font-size:clamp(2.8rem,6vw,5.4rem);max-width:720px;margin:22px 0}h2{font-size:clamp(2.1rem,4vw,3.5rem);margin:15px 0}h3{font-size:1.25rem}.gradient-text{background:linear-gradient(100deg,#fff 8%,#83e5ff 48%,#a58aff 95%);-webkit-background-clip:text;background-clip:text;color:transparent}.section{padding:112px 0;position:relative}.section-head{max-width:660px;margin-bottom:46px}.section-head p,.lead{color:var(--muted);font-size:1.05rem;max-width:590px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:14px 21px;border-radius:9px;font-weight:700;font-size:.9rem;transition:.25s;border:1px solid transparent}.btn-primary{color:#07101c;background:linear-gradient(110deg,#73e2f7,#9a8bff);box-shadow:0 8px 32px rgba(83,190,255,.18)}.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 38px rgba(83,190,255,.3)}.btn-ghost{border-color:var(--line);background:rgba(255,255,255,.025)}.btn-ghost:hover{border-color:rgba(101,218,250,.55);background:rgba(101,218,250,.06)}.arrow{font-size:1.1rem}
+    /* Navigation */.site-header{position:fixed;z-index:1000;inset:0 0 auto;background:rgba(8,13,25,.76);backdrop-filter:blur(18px);border-bottom:1px solid transparent;transition:.25s}.site-header.scrolled{border-color:var(--line);background:rgba(8,13,25,.94)}.nav{height:82px;display:flex;align-items:center;justify-content:space-between}.brand img{width:164px;height:54px;object-fit:contain;object-position:left center}.nav-links{display:flex;align-items:center;gap:32px;color:#c2ccdc;font-size:.88rem}.nav-links a:hover{color:var(--cyan)}.nav-cta{padding:10px 16px;border:1px solid rgba(101,218,250,.42);border-radius:7px;color:var(--cyan)!important}.menu-toggle{display:none;background:none;border:1px solid var(--line);color:white;border-radius:8px;padding:9px 12px;font-size:1.2rem}
+    /* Hero */.hero{min-height:790px;padding:160px 0 85px;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 76% 35%,rgba(69,91,183,.18),transparent 38%),linear-gradient(180deg,#080d19 0%,#0a1221 100%)}.hero:before{content:"";position:absolute;z-index:-1;inset:0;background:url("assets/background-01-hero-wave.png") center/cover no-repeat;opacity:.3;pointer-events:none}.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:25px}.hero-copy{position:relative;z-index:2}.hero-copy .lead{max-width:540px}.hero-actions{display:flex;flex-wrap:wrap;gap:13px;margin:30px 0 34px}.hero-note{display:flex;align-items:center;gap:10px;color:#aebbd0;font-size:.8rem}.live-dot{width:7px;height:7px;border-radius:50%;background:#70e7bd;box-shadow:0 0 12px #70e7bd}.hero-visual{position:relative}.hero-visual:after{content:"";position:absolute;inset:15% 10%;z-index:-1;background:rgba(89,115,255,.22);filter:blur(75px);border-radius:50%}.hero-visual img{width:100%;max-height:480px;object-fit:contain;filter:drop-shadow(0 25px 55px rgba(0,0,0,.4))}.hero-bottom{display:flex;align-items:center;gap:28px;margin-top:35px;color:#8394ad;font-size:.78rem}.hero-bottom span{display:flex;align-items:center;gap:8px}.hero-bottom b{color:#dfe8f7;font-weight:600}
+    /* Trust strip */.trust-strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(15,27,46,.6);padding:22px 0}.trust-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:#a9b7cb;font-size:.82rem}.trust-inner strong{color:#e9f3ff;font-weight:600}
+    /* Services */.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.service-card{background:linear-gradient(145deg,rgba(21,37,62,.9),rgba(12,22,39,.94));border:1px solid var(--line);border-radius:15px;padding:18px;min-height:320px;transition:.3s;overflow:hidden}.service-card:hover{transform:translateY(-7px);border-color:rgba(101,218,250,.42);box-shadow:0 18px 45px rgba(0,0,0,.2)}.service-card img{height:145px;width:100%;object-fit:contain;margin-bottom:17px}.service-card p{font-size:.88rem;color:var(--muted);margin:0}.service-card h3{margin-bottom:9px}
+    /* About/value */.value-section{background:linear-gradient(180deg,transparent,rgba(14,26,45,.68),transparent)}.value-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:65px;align-items:center}.value-visual{border:1px solid var(--line);border-radius:20px;padding:12px;background:linear-gradient(145deg,rgba(29,49,79,.6),rgba(10,18,32,.8));overflow:hidden}.value-visual img{width:100%;border-radius:13px;max-height:400px;object-fit:cover}.value-list{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:32px}.value-item{border-top:1px solid var(--line);padding-top:16px}.value-item b{display:block;font-family:"Space Grotesk";font-size:1.05rem;margin-bottom:7px}.value-item p{color:var(--muted);font-size:.87rem;margin:0}
+    /* Portfolio */.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.project-card{border:1px solid var(--line);border-radius:15px;background:#0e192b;overflow:hidden;transition:.3s}.project-card:hover{transform:translateY(-6px);border-color:rgba(155,120,255,.5)}.project-image{height:220px;background:#111e33;overflow:hidden}.project-image img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.project-card:hover .project-image img{transform:scale(1.04)}.project-info{padding:22px}.project-tag{color:var(--cyan);font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700}.project-info h3{margin:8px 0}.project-info p{color:var(--muted);font-size:.88rem;margin:0}
+    /* Process */.process-section{background:linear-gradient(180deg,#0b1424,#0a1220);overflow:hidden}.process-section:before{content:"";position:absolute;inset:0;background:url("assets/background-02-process-wave.png") center/cover no-repeat;opacity:.2;pointer-events:none}.process-grid{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.process-card{padding:24px 20px;border:1px solid var(--line);border-radius:14px;background:rgba(14,27,47,.82);backdrop-filter:blur(8px)}.process-card img{width:66px;height:66px;object-fit:contain;margin-bottom:20px}.step{color:var(--cyan);font-size:.72rem;font-weight:700;letter-spacing:.15em}.process-card h3{margin:9px 0}.process-card p{color:var(--muted);font-size:.87rem;margin:0}
+    /* CTA */.cta-wrap{padding:85px 0}.cta-panel{position:relative;overflow:hidden;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:20px;padding:55px;border:1px solid rgba(101,218,250,.22);border-radius:22px;background:radial-gradient(ellipse at 75% 50%,rgba(99,91,211,.22),transparent 50%),linear-gradient(120deg,#14243c,#0d192c)}.cta-panel h2{max-width:580px}.cta-panel p{color:var(--muted);max-width:500px}.cta-art{max-height:270px;width:100%;object-fit:contain}.cta-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}
+    /* Footer */footer{border-top:1px solid var(--line);background:#070c16;padding:55px 0 25px}.footer-main{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:50px;padding-bottom:40px}.footer-brand img{width:170px;height:58px;object-fit:contain;object-position:left}.footer-brand p{max-width:340px;color:var(--muted);font-size:.88rem;margin-top:15px}.footer-col h4{font-family:"Space Grotesk";margin:7px 0 17px}.footer-col a{display:block;color:var(--muted);font-size:.88rem;margin:10px 0}.footer-col a:hover{color:var(--cyan)}.footer-bottom{border-top:1px solid var(--line);padding-top:20px;display:flex;justify-content:space-between;gap:20px;color:#718198;font-size:.78rem}
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}
+    @media(max-width:950px){.hero-grid{grid-template-columns:1fr  .85fr}.services-grid{grid-template-columns:repeat(2,1fr)}.process-grid{grid-template-columns:repeat(2,1fr)}.value-grid{gap:35px}.cta-panel{padding:38px}.nav-links{gap:19px}}
+    @media(max-width:720px){.container{width:min(100% - 36px,var(--max))}.section{padding:78px 0}.nav{height:70px}.brand img{width:142px;height:48px}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:70px;left:0;right:0;padding:22px 24px 26px;background:#0b1424;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:18px}.nav-links.open{display:flex}.nav-cta{text-align:center}.hero{padding:125px 0 60px;min-height:auto}.hero-grid{grid-template-columns:1fr;gap:10px}.hero-copy{text-align:center}.hero-copy h1,.hero-copy .lead{margin-left:auto;margin-right:auto}.hero-actions,.hero-bottom{justify-content:center}.hero-visual{max-width:520px;margin:0 auto}.hero-visual img{max-height:330px}.hero-bottom{flex-wrap:wrap;gap:13px}.trust-inner{justify-content:center;text-align:center;gap:12px 25px}.value-grid{grid-template-columns:1fr}.value-visual{order:2}.value-list{gap:18px}.portfolio-grid{grid-template-columns:1fr}.project-image{height:230px}.cta-panel{grid-template-columns:1fr;padding:30px 23px;text-align:center}.cta-panel p{margin-left:auto;margin-right:auto}.cta-actions{justify-content:center}.cta-art{max-height:190px;order:-1}.footer-main{grid-template-columns:1fr 1fr;gap:28px}.footer-brand{grid-column:1/-1}.footer-bottom{flex-direction:column;text-align:center;gap:8px}}
+    @media(max-width:430px){h1{font-size:2.55rem}.services-grid,.process-grid,.value-list{grid-template-columns:1fr}.service-card{min-height:unset}.service-card img{height:165px}.footer-main{grid-template-columns:1fr}.footer-brand{grid-column:auto}.hero-actions .btn{width:100%}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="ROHVEX home"><img src="assets/brand-01-logo-rohvex.png" alt="ROHVEX — Technology and Digital Solutions"></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#services">Services</a><a href="#about">Why ROHVEX</a><a href="#work">Our Work</a><a href="#process">Process</a><a class="nav-cta" href="#contact">Let's Talk <span class="arrow">↗</span></a>
+      </nav>
+    </div>
+  </header>
 
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Technology · Innovation · Growth</span>
+          <h1>We Build Digital Experiences That <span class="gradient-text">Move Businesses Forward.</span></h1>
+          <p class="lead">From high-performing websites to custom software and intelligent automation, we turn ambitious ideas into practical digital solutions.</p>
+          <div class="hero-actions"><a class="btn btn-primary" href="#contact">Start a Project <span class="arrow">↗</span></a><a class="btn btn-ghost" href="#services">Explore Services <span class="arrow">↓</span></a></div>
+          <div class="hero-note"><span class="live-dot"></span> Thoughtful design. Reliable technology. Built around you.</div>
+          <div class="hero-bottom"><span><b>01</b> Strategy</span><span><b>02</b> Design</span><span><b>03</b> Development</span><span><b>04</b> Launch</span></div>
+        </div>
+        <div class="hero-visual"><img src="assets/hero-01-laptop.png" alt="Digital product displayed on a laptop"></div>
+      </div>
+    </section>
+
+    <div class="trust-strip"><div class="container trust-inner"><span><strong>Web</strong> experiences</span><span><strong>Mobile</strong> applications</span><span><strong>Custom</strong> software</span><span><strong>AI</strong> automation</span><span><strong>End-to-end</strong> delivery</span></div></div>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head reveal"><span class="eyebrow">What we do</span><h2>Technology that works <span class="gradient-text">for your business.</span></h2><p>Practical digital services to help you launch, improve and scale the way you work.</p></div>
+        <div class="services-grid">
+          <article class="service-card reveal"><img src="assets/service-01-website-development.png" alt="Website development visual" loading="lazy"><h3>Website Development</h3><p>Modern business websites, landing pages, e-commerce stores and web platforms.</p></article>
+          <article class="service-card reveal"><img src="assets/service-02-mobile-app.png" alt="Mobile app development visual" loading="lazy"><h3>Mobile App Development</h3><p>Useful, intuitive Android and cross-platform applications built for real users.</p></article>
+          <article class="service-card reveal"><img src="assets/service-03-custom-software.png" alt="Custom software visual" loading="lazy"><h3>Custom Software</h3><p>Dashboards, portals and tailored tools that simplify everyday business operations.</p></article>
+          <article class="service-card reveal"><img src="assets/service-04-ai-automation.png" alt="AI and automation visual" loading="lazy"><h3>AI & Automation</h3><p>Intelligent workflows that reduce repetitive work and connect your tools.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section value-section" id="about">
+      <div class="container value-grid">
+        <div class="value-visual reveal"><img src="assets/hero-02-cta-device.png" alt="ROHVEX digital product experience" loading="lazy"></div>
+        <div class="reveal"><span class="eyebrow">The ROHVEX approach</span><h2>Good technology starts with <span class="gradient-text">understanding.</span></h2><p class="lead">We focus on the problem first, then shape the right digital solution around your goals, users and resources.</p>
+          <div class="value-list">
+            <div class="value-item"><b>Business-first thinking</b><p>We start with your goals, not a one-size-fits-all template.</p></div>
+            <div class="value-item"><b>Modern foundations</b><p>Clean, responsive experiences built with maintainability in mind.</p></div>
+            <div class="value-item"><b>Clear communication</b><p>Understandable milestones, practical decisions and visible progress.</p></div>
+            <div class="value-item"><b>Support beyond launch</b><p>Room to improve, maintain and evolve your digital product.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-head reveal"><span class="eyebrow">Selected work</span><h2>Ideas brought to <span class="gradient-text">life.</span></h2><p>A few digital products and platforms from our project portfolio.</p></div>
+        <div class="portfolio-grid">
+          <article class="project-card reveal"><div class="project-image"><img src="assets/project-01-cma-zone.png" alt="CMA Zone project preview" loading="lazy"></div><div class="project-info"><span class="project-tag">Learning platform</span><h3>CMA Zone</h3><p>A focused learning and practice experience for CMA students.</p></div></article>
+          <article class="project-card reveal"><div class="project-image"><img src="assets/project-02-score-x.png" alt="Score-X project preview" loading="lazy"></div><div class="project-info"><span class="project-tag">Sports technology</span><h3>Score-X</h3><p>A cricket scoring platform designed around live match updates.</p></div></article>
+          <article class="project-card reveal"><div class="project-image"><img src="assets/project-03-abhyas.png" alt="Abhyas project preview" loading="lazy"></div><div class="project-info"><span class="project-tag">Exam preparation</span><h3>Abhyas</h3><p>An online test platform for competitive exam practice.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section process-section" id="process">
+      <div class="container">
+        <div class="section-head reveal"><span class="eyebrow">How we work</span><h2>From first conversation to <span class="gradient-text">launch.</span></h2><p>A clear, collaborative process keeps the project focused at every stage.</p></div>
+        <div class="process-grid">
+          <article class="process-card reveal"><img src="assets/process-01-discover.png" alt="" loading="lazy"><span class="step">STEP 01</span><h3>Discover</h3><p>We understand your idea, users, goals and project requirements.</p></article>
+          <article class="process-card reveal"><img src="assets/process-02-design.png" alt="" loading="lazy"><span class="step">STEP 02</span><h3>Design</h3><p>We shape the structure and user experience before development.</p></article>
+          <article class="process-card reveal"><img src="assets/process-03-develop.png" alt="" loading="lazy"><span class="step">STEP 03</span><h3>Develop</h3><p>We build, test and refine the solution with regular feedback.</p></article>
+          <article class="process-card reveal"><img src="assets/process-04-launch.png" alt="" loading="lazy"><span class="step">STEP 04</span><h3>Launch</h3><p>We prepare your product for release and plan the next improvements.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-wrap" id="contact">
+      <div class="container">
+        <div class="cta-panel reveal">
+          <div><span class="eyebrow">Have a project in mind?</span><h2>Let's turn your idea into <span class="gradient-text">something real.</span></h2><p>Tell us what you're planning. Start a conversation about the right digital solution for your business.</p><div class="cta-actions"><a class="btn btn-primary" href="mailto:YOUR_EMAIL@example.com?subject=Project%20Enquiry">Discuss Your Project <span class="arrow">↗</span></a><a class="btn btn-ghost" href="#services">Explore Services</a></div></div>
+          <img class="cta-art" src="assets/hero-02-cta-device.png" alt="Digital devices and interface illustration" loading="lazy">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand"><img src="assets/brand-01-logo-rohvex.png" alt="ROHVEX"><p>Technology & Digital Solutions. Thoughtful digital products for businesses ready to move forward.</p></div>
+        <div class="footer-col"><h4>Explore</h4><a href="#services">Services</a><a href="#about">Why ROHVEX</a><a href="#work">Our Work</a><a href="#process">Our Process</a></div>
+        <div class="footer-col"><h4>Start a conversation</h4><a href="#contact">Discuss a project ↗</a><a href="mailto:YOUR_EMAIL@example.com">Email ROHVEX</a></div>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> ROHVEX. All rights reserved.</span><span>Technology · Creativity · Progress</span></div>
+    </div>
+  </footer>
+  <script>
+    const header=document.querySelector('.site-header');
+    const menu=document.getElementById('menuToggle');
+    const nav=document.getElementById('navLinks');
+    window.addEventListener('scroll',()=>header.classList.toggle('scrolled',window.scrollY>24),{passive:true});
+    menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'✕':'☰';});
+    nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰';}));
+    document.getElementById('year').textContent=new Date().getFullYear();
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+  </script>
+</body>
+</html>
