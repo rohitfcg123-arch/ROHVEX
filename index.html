@@ -23,6 +23,34 @@
     .contact-link{display:flex!important;align-items:center;gap:11px}.contact-icon{width:19px;height:19px;flex:0 0 19px;color:var(--cyan)}.address-line{align-items:flex-start;margin-top:14px!important;line-height:1.55}
     /* Footer */footer{border-top:1px solid var(--line);background:#070c16;padding:55px 0 25px}.footer-main{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:50px;padding-bottom:40px}.footer-brand img{width:170px;height:58px;object-fit:contain;object-position:left}.footer-brand p{max-width:340px;color:var(--muted);font-size:.88rem;margin-top:15px}.footer-col h4{font-family:"Space Grotesk";margin:7px 0 17px}.footer-col a{display:block;color:var(--muted);font-size:.88rem;margin:10px 0}.footer-col a:hover{color:var(--cyan)}.footer-bottom{border-top:1px solid var(--line);padding-top:20px;display:flex;justify-content:space-between;gap:20px;color:#718198;font-size:.78rem}
     .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}
+
+    /* ROHVEX 2.0 motion and visual layer */
+    body{background-image:radial-gradient(ellipse at 78% 8%,rgba(48,89,180,.13),transparent 34%),url("assets/bg-grid.webp");background-size:auto,520px auto;background-attachment:fixed}
+    .hero{isolation:isolate;background:linear-gradient(180deg,rgba(7,13,24,.3),rgba(8,15,27,.84)),url("assets/bg-hero.webp") center/cover no-repeat}
+    .hero:after{content:"";position:absolute;inset:auto 0 0;height:150px;background:linear-gradient(transparent,#0a1220);pointer-events:none;z-index:-1}
+    .orb-stage{min-height:490px;display:grid;place-items:center;perspective:900px}
+    .hero-orb{position:relative;z-index:2;width:min(100%,510px);max-height:500px;object-fit:contain;animation:orbFloat 7s ease-in-out infinite;filter:drop-shadow(0 25px 65px rgba(54,137,255,.25))}
+    .orb-halo{position:absolute;width:72%;aspect-ratio:1;border-radius:50%;background:url("assets/glow.webp") center/contain no-repeat;filter:blur(8px);opacity:.85;animation:haloPulse 5s ease-in-out infinite}
+    .orb-ring{position:absolute;width:88%;aspect-ratio:1;border:1px solid rgba(100,205,255,.16);border-radius:50%;transform:rotateX(68deg) rotateZ(-22deg);box-shadow:0 0 40px rgba(62,153,255,.1);animation:ringTurn 24s linear infinite}
+    .float-panel{position:absolute;z-index:3;padding:15px 18px;border:1px solid rgba(151,205,255,.23);border-radius:13px;background:linear-gradient(135deg,rgba(23,42,69,.82),rgba(10,20,36,.76));box-shadow:0 18px 55px rgba(0,0,0,.28);backdrop-filter:blur(14px);display:flex;flex-direction:column;gap:5px;animation:panelFloat 6s ease-in-out infinite}
+    .float-panel strong{font:600 1.02rem "Space Grotesk";color:#f0f7ff}.float-panel small,.float-panel b{font-size:.68rem;color:#9eafc7}.panel-kicker{font-size:.58rem;letter-spacing:.16em;color:#70dcff}.panel-code{top:13%;left:-2%}.panel-status{right:-2%;bottom:15%;min-width:190px}.panel-status i{width:7px;height:7px;border-radius:50%;background:#68e8bd;box-shadow:0 0 12px #68e8bd}.panel-status span{font-size:.8rem;color:#e7f2ff}
+    .expertise-marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(12,23,40,.82);padding:17px 0}
+    .marquee-track{display:flex;align-items:center;justify-content:space-around;gap:35px;width:max-content;min-width:200%;animation:marqueeMove 34s linear infinite}
+    .marquee-track span{font:600 .72rem "Space Grotesk";letter-spacing:.2em;color:#aebdd2;white-space:nowrap}.marquee-track b{color:#6bdcff;font-size:1rem}
+    .service-card,.project-card,.process-card{position:relative}
+    .service-card:before,.project-card:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,rgba(95,205,255,.07),transparent 42%);opacity:0;transition:opacity .35s}
+    .service-card:hover:before,.project-card:hover:before{opacity:1}
+    .service-card img{transition:transform .5s ease,filter .5s ease}.service-card:hover img{transform:translateY(-5px) scale(1.04);filter:drop-shadow(0 12px 20px rgba(65,166,255,.16))}
+    .process-section:before{background:url("assets/bg-wave.webp") center/cover no-repeat;opacity:.24}
+    @keyframes orbFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-15px) rotate(1deg)}}
+    @keyframes haloPulse{0%,100%{transform:scale(.92);opacity:.55}50%{transform:scale(1.08);opacity:.95}}
+    @keyframes ringTurn{to{transform:rotateX(68deg) rotateZ(338deg)}}
+    @keyframes panelFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+    @keyframes marqueeMove{to{transform:translateX(-50%)}}
+    @media(max-width:950px){.orb-stage{min-height:420px}.panel-code{left:0}.panel-status{right:0}}
+    @media(max-width:720px){.orb-stage{min-height:340px;margin-top:5px}.hero-orb{max-height:350px;width:95%}.float-panel{padding:11px 13px}.panel-code{top:8%;left:0}.panel-status{right:0;bottom:8%;min-width:160px}.marquee-track{gap:24px}.marquee-track span{font-size:.64rem}}
+    @media(prefers-reduced-motion:reduce){.hero-orb,.orb-halo,.orb-ring,.float-panel,.marquee-track{animation:none!important}}
+
     @media(max-width:950px){.hero-grid{grid-template-columns:1fr  .85fr}.services-grid{grid-template-columns:repeat(2,1fr)}.process-grid{grid-template-columns:repeat(2,1fr)}.value-grid{gap:35px}.cta-panel{padding:38px}.nav-links{gap:19px}}
     @media(max-width:720px){.container{width:min(100% - 36px,var(--max))}.section{padding:78px 0}.nav{height:70px}.brand img{width:142px;height:48px}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:70px;left:0;right:0;padding:22px 24px 26px;background:#0b1424;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:18px}.nav-links.open{display:flex}.nav-cta{text-align:center}.hero{padding:125px 0 60px;min-height:auto}.hero-grid{grid-template-columns:1fr;gap:10px}.hero-copy{text-align:center}.hero-copy h1,.hero-copy .lead{margin-left:auto;margin-right:auto}.hero-actions,.hero-bottom{justify-content:center}.hero-visual{max-width:520px;margin:0 auto}.hero-visual img{max-height:330px}.hero-bottom{flex-wrap:wrap;gap:13px}.trust-inner{justify-content:center;text-align:center;gap:12px 25px}.value-grid{grid-template-columns:1fr}.value-visual{order:2}.value-list{gap:18px}.portfolio-grid{grid-template-columns:1fr}.project-image{height:230px}.cta-panel{grid-template-columns:1fr;padding:30px 23px;text-align:center}.cta-panel p{margin-left:auto;margin-right:auto}.cta-actions{justify-content:center}.cta-art{max-height:190px;order:-1}.footer-main{grid-template-columns:1fr 1fr;gap:28px}.footer-brand{grid-column:1/-1}.footer-bottom{flex-direction:column;text-align:center;gap:8px}}
     @media(max-width:430px){h1{font-size:2.55rem}.services-grid,.process-grid,.value-list{grid-template-columns:1fr}.service-card{min-height:unset}.service-card img{height:165px}.footer-main{grid-template-columns:1fr}.footer-brand{grid-column:auto}.hero-actions .btn{width:100%}}
@@ -51,11 +79,16 @@
           <div class="hero-note"><span class="live-dot"></span> Thoughtful design. Reliable technology. Built around you.</div>
           <div class="hero-bottom"><span><b>01</b> Strategy</span><span><b>02</b> Design</span><span><b>03</b> Development</span><span><b>04</b> Launch</span></div>
         </div>
-        <div class="hero-visual"><img src="assets/hero-01-laptop.png" alt="Digital product displayed on a laptop"></div>
+        <div class="hero-visual orb-stage" aria-label="ROHVEX digital technology visual">
+          <div class="orb-halo"></div><img class="hero-orb" src="assets/hero-orb.png" alt="Glowing digital orb representing connected technology">
+          <div class="float-panel panel-code"><span class="panel-kicker">DIGITAL SYSTEMS</span><strong>Ideas → Impact</strong><small>Designed to move business forward</small></div>
+          <div class="float-panel panel-status"><i></i><span>Building what’s next</span><b>ROHVEX / 01</b></div>
+          <div class="orb-ring"></div>
+        </div>
       </div>
     </section>
 
-    <div class="trust-strip"><div class="container trust-inner"><span><strong>Web</strong> experiences</span><span><strong>Mobile</strong> applications</span><span><strong>Custom</strong> software</span><span><strong>AI</strong> automation</span><span><strong>End-to-end</strong> delivery</span></div></div>
+    <div class="trust-strip"><div class="container trust-inner"><span><strong>Web</strong> experiences</span><span><strong>Mobile</strong> applications</span><span><strong>Custom</strong> software</span><span><strong>AI</strong> automation</span><span><strong>End-to-end</strong> delivery</span></div></div><div class="expertise-marquee" aria-label="ROHVEX capabilities"><div class="marquee-track"><span>WEB DEVELOPMENT</span><b>✳</b><span>APP EXPERIENCES</span><b>✳</b><span>SMART SOFTWARE</span><b>✳</b><span>AI & AUTOMATION</span><b>✳</b><span>WEB DEVELOPMENT</span><b>✳</b><span>APP EXPERIENCES</span><b>✳</b><span>SMART SOFTWARE</span><b>✳</b><span>AI & AUTOMATION</span><b>✳</b></div></div>
 
     <section class="section" id="services">
       <div class="container">
