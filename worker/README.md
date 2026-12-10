@@ -7,11 +7,11 @@ This directory contains the Cloudflare Worker used by `https://rohvex.tech/creat
 - Repository: `rohitfcg123-arch/ROHVEX`
 - Project / Worker name: `rohvex-website-ai`
 - Root directory / Path: `worker`
-- Build command: leave blank
+- Build command: `npm install`
 - Deploy command: `npx wrangler deploy`
-- Preview command: leave the Cloudflare default (preview builds can be disabled if they cause deployment confusion)
+- Preview command: `npx wrangler deploy --dry-run`
 
-The Wrangler configuration is in this directory: `wrangler.toml`. The Worker entry point is `src/index.js`.
+The Wrangler configuration is in this directory: `wrangler.toml`. The Worker entry point is `src/index.js`. `package.json` pins Wrangler to the supported major version so Cloudflare installs the CLI before deploying.
 
 ## Required secret after first deployment
 
