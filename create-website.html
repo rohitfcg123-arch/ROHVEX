@@ -88,19 +88,21 @@ $("downloadHtml").addEventListener("click",()=>{if(!lastSite)render();download("
 $("downloadReact").addEventListener("click",()=>{
  const businessName=$("businessName").value.trim()||"Your Business";
  const contact=$("contactInfo").value.trim();
+ const category=$("category").value||"Business";
  const content=aiWebsite||{heroTitle:"Discover what makes "+businessName+" different.",heroText:$("description").value.trim()||"A premium business experience.",aboutTitle:"Meet "+businessName,aboutText:$("description").value.trim()||"We bring care and commitment to every customer experience.",services:[{title:"Quality first",description:"Thoughtful solutions designed around your needs."},{title:"Made for you",description:"Experiences shaped for your customers."},{title:"Here to help",description:"Clear communication and dependable support."}],ctaText:"Get in touch",footerText:""};
  const code=[
   'import React from "react";',
   'import "./App.css";',
   'const businessName = '+JSON.stringify(businessName)+';',
   'const contact = '+JSON.stringify(contact)+';',
+  'const category = '+JSON.stringify(category)+';',
   'const content = '+JSON.stringify(content)+';',
   'const primary = '+JSON.stringify($("primaryColor").value)+';',
   'const accent = '+JSON.stringify($("accentColor").value)+';',
   'export default function App(){',
   ' return <main className="site" style={{"--brand":primary,"--accent":accent}}>',
   '  <nav className="nav"><strong>{businessName}</strong><a href="#contact">Contact</a></nav>',
-  '  <header className="hero"><small>{content.category || "BUSINESS"}</small><h1>{content.heroTitle}</h1><p>{content.heroText}</p><a className="button" href="#contact">{content.ctaText}</a></header>',
+  '  <header className="hero"><small>{category}</small><h1>{content.heroTitle}</h1><p>{content.heroText}</p><a className="button" href="#contact">{content.ctaText}</a></header>',
   '  <section className="section"><h2>What we offer</h2><div className="cards">{content.services.map((item,index)=><article className="card" key={index}><h3>{item.title}</h3><p>{item.description}</p></article>)}</div></section>',
   '  <section className="section about"><h2>{content.aboutTitle}</h2><p>{content.aboutText}</p></section>',
   '  <section className="section" id="contact"><h2>Let’s connect</h2><a className="button" href={contact.includes("@") ? "mailto:"+contact : "tel:"+contact}>{content.ctaText}</a></section>',
