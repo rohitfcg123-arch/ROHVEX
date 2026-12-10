@@ -1,4 +1,17 @@
 User-agent: *
 Allow: /
 
+# Explicit access for search and AI discovery crawlers
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
 Sitemap: https://rohvex.tech/sitemap.xml
