@@ -1,0 +1,7 @@
+name = "rohvex-website-ai"
+main = "src/index.js"
+compatibility_date = "2026-12-10"
+
+[vars]
+GEMINI_MODEL = "gemini-2.5-flash"
+ALLOWED_ORIGIN = "https://rohvex.tech"
