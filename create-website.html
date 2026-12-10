@@ -85,7 +85,46 @@ $("builderForm").addEventListener("submit",e=>{e.preventDefault();generateWithAI
 document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-view]").forEach(x=>x.classList.toggle("active",x===b));$("sitePreview").className=b.dataset.view==="desktop"?"":b.dataset.view;}));
 function download(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);}
 $("downloadHtml").addEventListener("click",()=>{if(!lastSite)render();download("website-preview.html",lastSite,"text/html");});
-$("downloadReact").addEventListener("click",()=>{const name=esc($("businessName").value.trim()||"Your Business"),desc=esc($("description").value.trim()||"A premium business experience."),primary=$("primaryColor").value,accent=$("accentColor").value;const code=`import React from "react";\nimport "./App.css";\nexport default function App(){return <main style={{"--primary":"${primary}","--accent":"${accent}"}}><nav><strong>${name}</strong><a href="#contact">Contact</a></nav><header><small>BUSINESS WEBSITE</small><h1>Discover what makes ${name} different.</h1><p>${desc}</p><a className="button" href="#contact">Get in touch</a></header><section><h2>What we offer</h2><div className="cards">{["Quality first","Made for you","Here to help"].map(x=><article key={x}><h3>{x}</h3><p>Thoughtful service designed around your needs.</p></article>)}</div></section><section id="contact"><h2>Let's connect.</h2><p>Replace this with your contact details.</p></section></main>}\n`;download("App.jsx",code,"text/plain");$("status").textContent="React starter component downloaded. Add it to a React project with the CSS and package setup.";});
+$("downloadReact").addEventListener("click",()=>{
+ const businessName=$("businessName").value.trim()||"Your Business";
+ const contact=$("contactInfo").value.trim();
+ const content=aiWebsite||{heroTitle:"Discover what makes "+businessName+" different.",heroText:$("description").value.trim()||"A premium business experience.",aboutTitle:"Meet "+businessName,aboutText:$("description").value.trim()||"We bring care and commitment to every customer experience.",services:[{title:"Quality first",description:"Thoughtful solutions designed around your needs."},{title:"Made for you",description:"Experiences shaped for your customers."},{title:"Here to help",description:"Clear communication and dependable support."}],ctaText:"Get in touch",footerText:""};
+ const code=[
+  'import React from "react";',
+  'import "./App.css";',
+  'const businessName = '+JSON.stringify(businessName)+';',
+  'const contact = '+JSON.stringify(contact)+';',
+  'const content = '+JSON.stringify(content)+';',
+  'const primary = '+JSON.stringify($("primaryColor").value)+';',
+  'const accent = '+JSON.stringify($("accentColor").value)+';',
+  'export default function App(){',
+  ' return <main className="site" style={{"--brand":primary,"--accent":accent}}>',
+  '  <nav className="nav"><strong>{businessName}</strong><a href="#contact">Contact</a></nav>',
+  '  <header className="hero"><small>{content.category || "BUSINESS"}</small><h1>{content.heroTitle}</h1><p>{content.heroText}</p><a className="button" href="#contact">{content.ctaText}</a></header>',
+  '  <section className="section"><h2>What we offer</h2><div className="cards">{content.services.map((item,index)=><article className="card" key={index}><h3>{item.title}</h3><p>{item.description}</p></article>)}</div></section>',
+  '  <section className="section about"><h2>{content.aboutTitle}</h2><p>{content.aboutText}</p></section>',
+  '  <section className="section" id="contact"><h2>Let’s connect</h2><a className="button" href={contact.includes("@") ? "mailto:"+contact : "tel:"+contact}>{content.ctaText}</a></section>',
+  '  <footer>{content.footerText || "© "+new Date().getFullYear()+" "+businessName+". All rights reserved."}</footer>',
+  ' </main>;',
+  '}'
+ ].join("\n");
+ const css=[
+  ':root{font-family:Inter,Arial,sans-serif;color:#f7f9ff;background:#0b1424}',
+  '*{box-sizing:border-box}body{margin:0}',
+  '.site{min-height:100vh;background:#0b1424;color:#f7f9ff;line-height:1.65}',
+  '.nav{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 7%;border-bottom:1px solid #ffffff20}',
+  '.hero{padding:100px 8%;background:radial-gradient(ellipse at 85% 15%,#65dafa30,transparent 35%)}',
+  '.hero h1{font-size:clamp(2.5rem,7vw,5rem);line-height:1.05;max-width:850px}',
+  '.hero p,.section p{max-width:680px;color:#b0bfd2}.section{padding:70px 8%}',
+  '.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{background:#15243a;border:1px solid #ffffff20;padding:23px;border-radius:13px}',
+  '.button{display:inline-block;background:var(--accent);color:#08101c;padding:11px 17px;border-radius:7px;font-weight:700;text-decoration:none}',
+  '.about{background:#15243a}footer{padding:35px 8%;color:#b0bfd2;border-top:1px solid #ffffff20}',
+  '@media(max-width:650px){.cards{grid-template-columns:1fr}.hero{padding:70px 7%}.nav{padding:0 6%}}'
+ ].join("\n");
+ download("App.jsx",code,"text/plain");
+ download("App.css",css,"text/css");
+ $("status").textContent="React component and matching CSS downloaded. Both use the generated AI website content.";
+});
 render();
 </script>
 </body></html>
