@@ -106,7 +106,9 @@ $("downloadReact").addEventListener("click",()=>{
   '  <section className="section"><h2>What we offer</h2><div className="cards">{content.services.map((item,index)=><article className="card" key={index}><h3>{item.title}</h3><p>{item.description}</p></article>)}</div></section>',
   '  <section className="section about"><h2>{content.aboutTitle}</h2><p>{content.aboutText}</p></section>',
   '  <section className="section" id="contact"><h2>Let’s connect</h2><a className="button" href={contact.includes("@") ? "mailto:"+contact : "tel:"+contact}>{content.ctaText}</a></section>',
-  '  <footer>{content.footerText || "© "+new Date().getFullYear()+" "+businessName+". All rights reserved."}</footer>',
+  '  <footer>{content.footerText || "© "+new Date().getFullYear()+" "+businessName+". All rights reserved."}
+<a href="/privacy-policy.html" style="color:inherit;text-decoration:underline;margin-left:12px">Privacy Policy</a>
+</footer>',
   ' </main>;',
   '}'
  ].join("\n");
