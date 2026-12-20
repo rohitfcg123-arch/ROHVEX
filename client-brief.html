@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d19">
+<meta name="description" content="Share your project requirements with ROHVEX. Submit a client brief for a tailored project discussion and quotation.">
+<link rel="canonical" href="https://rohvex.tech/client-brief.html">
+<title>Client Project Brief | ROHVEX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080d19;--panel:#101c30;--line:rgba(157,190,231,.16);--text:#f4f7ff;--muted:#a7b5ca;--cyan:#65dafa;--purple:#9b78ff}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 5%,rgba(70,95,190,.2),transparent 38%),var(--bg);color:var(--text);font:16px/1.6 "DM Sans",sans-serif;min-height:100vh}.wrap{width:min(900px,calc(100% - 32px));margin:auto;padding:34px 0 70px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:55px}.brand{font:700 1.5rem "Space Grotesk";letter-spacing:.08em}.brand span{color:var(--cyan)}a{color:var(--cyan);text-decoration:none}.back{border:1px solid var(--line);padding:9px 14px;border-radius:8px}.eyebrow{color:var(--cyan);font-size:.72rem;letter-spacing:.18em;font-weight:700;text-transform:uppercase}h1,h2{font-family:"Space Grotesk";line-height:1.12;letter-spacing:-.04em}h1{font-size:clamp(2.4rem,6vw,4.3rem);margin:14px 0}h1 span{background:linear-gradient(100deg,#fff,#83e5ff,#a58aff);color:transparent;background-clip:text}.intro{max-width:650px;color:var(--muted);margin-bottom:30px}.card{background:linear-gradient(145deg,rgba(21,37,62,.96),rgba(12,22,39,.98));border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,36px);box-shadow:0 24px 70px rgba(0,0,0,.22)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}label{font-size:.86rem;font-weight:600;color:#dce8f8}input,select,textarea{width:100%;background:#091426;color:var(--text);border:1px solid rgba(157,190,231,.22);border-radius:8px;padding:13px 14px;font:inherit;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(101,218,250,.1)}textarea{min-height:130px;resize:vertical}small,.hint{color:var(--muted);font-size:.78rem}.submit{margin-top:22px;border:0;border-radius:9px;padding:14px 22px;background:linear-gradient(110deg,#73e2f7,#9a8bff);color:#07101c;font-weight:800;font-size:.95rem;cursor:pointer}.submit:disabled{opacity:.65;cursor:wait}.status{min-height:24px;margin:12px 0 0;color:#83e5bd}.status.error{color:#ff9b9b}.privacy{font-size:.78rem;color:var(--muted);margin:18px 0 0}.foot{text-align:center;color:#718198;font-size:.78rem;margin-top:28px}@media(max-width:620px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.top{margin-bottom:38px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><a class="brand" href="/">ROH<span>VEX</span></a><a class="back" href="/">← Back to website</a></header>
+<span class="eyebrow">Project enquiry · Client brief</span>
+<h1>Tell us what you want to <span>build.</span></h1>
+<p class="intro">Share a few details about your business and project. ROHVEX will review your brief and get back to you to discuss scope, feasibility and the next steps. Please avoid sharing passwords or confidential credentials.</p>
+<section class="card">
+<form id="clientBriefForm">
+<div class="grid">
+<div class="field"><label for="fullName">Your full name *</label><input id="fullName" name="fullName" autocomplete="name" required maxlength="100" placeholder="Full name"></div>
+<div class="field"><label for="businessName">Business / organisation</label><input id="businessName" name="businessName" autocomplete="organization" maxlength="120" placeholder="Business name"></div>
+<div class="field"><label for="phone">Phone / WhatsApp *</label><input id="phone" name="phone" type="tel" autocomplete="tel" required maxlength="20" placeholder="+91..."></div>
+<div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" maxlength="150" placeholder="you@example.com"></div>
+<div class="field"><label for="service">What do you need? *</label><select id="service" name="service" required><option value="" disabled selected>Select a service</option><option>Website Development</option><option>Custom Web Application</option><option>Mobile App Development</option><option>Business Software / Automation</option><option>Website Maintenance</option><option>Other / Not sure yet</option></select></div>
+<div class="field"><label for="projectType">Project stage</label><select id="projectType" name="projectType"><option value="">Select (optional)</option><option>New project</option><option>Redesign / improvement</option><option>Existing project needs fixing</option><option>Ongoing support</option></select></div>
+<div class="field"><label for="budget">Approximate budget</label><select id="budget" name="budget"><option value="">Not decided</option><option>Under ₹5,000</option><option>₹5,000–₹15,000</option><option>₹15,000–₹50,000</option><option>₹50,000–₹1 lakh</option><option>Above ₹1 lakh</option><option>Prefer to discuss</option></select></div>
+<div class="field"><label for="timeline">Expected timeline</label><select id="timeline" name="timeline"><option value="">Flexible / not decided</option><option>Urgent (within 1 week)</option><option>2–4 weeks</option><option>1–2 months</option><option>3+ months</option></select></div>
+<div class="field full"><label for="details">Project requirements *</label><textarea id="details" name="details" required maxlength="2000" placeholder="What are you trying to achieve? Mention key features, target users, reference websites or any important requirements."></textarea><small>Do not include passwords, API keys, payment details or other sensitive information.</small></div>
+</div>
+<button class="submit" id="submitBrief" type="submit">Send project brief ↗</button>
+<p class="status" id="formStatus" role="status" aria-live="polite"></p>
+<p class="privacy">Your details will be used to review and respond to this project enquiry.</p>
+</form></section>
+<p class="foot">© <span id="year"></span> ROHVEX · Built for Business. Designed for Growth.</p>
+</main>
+<script>
+const SHEETS_WEB_APP_URL='https://script.google.com/macros/s/AKfycbyHP8KsZXeZGBI12hcqJ8EeUKJ1Y_XFIaeD-HzTFrL-orfebgu4DSe-iBrug9Q6vRSypg/exec';
+const form=document.getElementById('clientBriefForm'),button=document.getElementById('submitBrief'),status=document.getElementById('formStatus');
+document.getElementById('year').textContent=new Date().getFullYear();
+form.addEventListener('submit',async e=>{e.preventDefault();if(!form.reportValidity())return;button.disabled=true;button.textContent='Sending…';status.classList.remove('error');try{const data=new FormData(form);const projectType=data.get('projectType')||'Not specified';const budget=data.get('budget')||'Not specified';const timeline=data.get('timeline')||'Not specified';const details='CLIENT BRIEF\\nProject stage: '+projectType+'\\nBudget: '+budget+'\\nTimeline: '+timeline+'\\n\\nRequirements: '+data.get('details');const payload=new URLSearchParams();payload.set('fullName',data.get('fullName'));payload.set('businessName',data.get('businessName')||'');payload.set('phone',data.get('phone'));payload.set('email',data.get('email')||'');payload.set('service','Client Brief – '+data.get('service'));payload.set('otherService','');payload.set('details',details);await fetch(SHEETS_WEB_APP_URL,{method:'POST',mode:'no-cors',body:payload});form.reset();status.textContent='Thank you. Your project brief has been submitted.';}catch(err){status.textContent='Submission could not be completed. Please try again or contact hello@rohvex.tech.';status.classList.add('error');}finally{button.disabled=false;button.textContent='Send project brief ↗';}});
+</script>
+</body></html>
